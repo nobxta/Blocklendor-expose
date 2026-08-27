@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import { site } from '@/lib/data/site'
@@ -129,6 +130,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         {children}
+        {/*
+          Vercel Analytics. Cookieless, collects no personal data and needs no
+          consent banner — and its script is served from this site's own origin
+          (/_vercel/insights), so counting visitors does not hand them off to a
+          third-party domain. That matters on a page whose stated principle is
+          that it does not track its readers.
+
+          Inert outside Vercel: with no analytics endpoint the beacon simply
+          never reports, so local development stays clean.
+        */}
+        <Analytics />
       </body>
     </html>
   )
