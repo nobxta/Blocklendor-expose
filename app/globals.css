@@ -1,0 +1,539 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-base: #050505;
+  --color-surface: #090909;
+  --color-elevated: #0e0e0f;
+  --color-raised: #131315;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+
+  --color-ink: #f5f5f5;
+  --color-ink-2: #a1a1aa;
+  --color-ink-3: #6b6b73;
+
+  --color-danger: #ff3535;
+  --color-danger-2: #ef4444;
+  --color-danger-3: #dc2626;
+  --color-verified: #4ade80;
+  --color-verified-dim: #3f9c6a;
+  --color-info: #38bdf8;
+  --color-warn: #f5a524;
+
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains), ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /*
+     * `clip`, not `hidden`. `overflow-x: hidden` coerces the computed
+     * `overflow-y` to `auto`, which turns body into the scroll container and
+     * pins `window.scrollY` at 0 — silently breaking the sticky-nav scroll
+     * state and anything else reading window scroll. `clip` contains stray
+     * horizontal overflow without establishing a scroll box.
+     */
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgba(255, 53, 53, 0.28);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-danger);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  /*
+   * Section scroll offset.
+   *
+   * Only the navbar is sticky — the warning strip scrolls away with the page —
+   * so this clears the navbar (60px, 72px from lg) plus breathing room. It was
+   * previously sized for both, which dropped anchored sections too far down.
+   */
+  .scroll-anchor {
+    scroll-margin-top: 80px;
+  }
+
+  @media (min-width: 1024px) {
+    .scroll-anchor {
+      scroll-margin-top: 94px;
+    }
+  }
+
+  .shell {
+    --shell-pad: 20px;
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: var(--shell-pad);
+  }
+
+  @media (max-width: 359px) {
+    .shell {
+      --shell-pad: 16px;
+    }
+  }
+
+  @media (min-width: 480px) {
+    .shell {
+      --shell-pad: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      --shell-pad: 40px;
+    }
+  }
+
+  /*
+   * Full-bleed horizontal scrollers inside .shell. Derives its negative margin
+   * from the shell's own padding so the two can never drift apart and push the
+   * page sideways at narrow widths.
+   */
+  .bleed {
+    margin-inline: calc(var(--shell-pad, 20px) * -1);
+    padding-inline: var(--shell-pad, 20px);
+  }
+
+  @media (min-width: 640px) {
+    .bleed {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Fine grid + noise, both barely there. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .glow-danger {
+    box-shadow:
+      0 0 0 1px rgba(255, 53, 53, 0.16),
+      0 18px 60px -24px rgba(255, 53, 53, 0.35);
+  }
+
+  .text-gradient-ink {
+    background: linear-gradient(180deg, #ffffff 0%, #b8b8bd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-danger {
+    background: linear-gradient(180deg, #ff5757 0%, #c81e1e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-out-expo);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Desktop scrollbar */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #232326;
+    border-radius: 999px;
+    border: 2px solid #050505;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3f;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s var(--ease-out-expo) infinite;
+}
+
+@keyframes ping-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.ping-ring {
+  animation: ping-ring 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/*
+ * Overlay entrance animations.
+ *
+ * These are deliberately CSS rather than AnimatePresence: on framer-motion
+ * 12.43 with React 19.1, AnimatePresence never completes the exit callback for
+ * these overlays, leaving an invisible `pointer-events: auto` layer over the
+ * page that swallows every subsequent click. Unmounting is now plain
+ * conditional rendering, so it cannot get stuck; entrance is animated here.
+ * `both` retains the final frame under the reduced-motion override below.
+ */
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.anim-overlay-in {
+  animation: overlay-in 0.2s ease-out both;
+}
+
+.anim-dialog-in {
+  animation: dialog-in 0.3s var(--ease-out-expo) both;
+}
+
+.anim-sheet-in {
+  animation: sheet-in 0.32s var(--ease-out-expo) both;
+}
+
+/*
+ * Hero entrance. CSS rather than JS so the first screen — the actual warning —
+ * paints from the style engine and never waits on requestAnimationFrame.
+ * Stagger with --rise-delay.
+ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise-in 0.7s var(--ease-out-expo) both;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+/*
+ * Hero headline.
+ *
+ * Sized against its own column, not the viewport. "BLOCKLENDER" is a single
+ * 11-character word that cannot wrap, so a vw-based size overflowed the column
+ * on wide screens and clipped the last letter. Container units make the type
+ * track the column at every width, so it can never outgrow its box.
+ */
+.hero-copy {
+  container-type: inline-size;
+}
+
+.hero-title {
+  font-size: clamp(36px, 11vw, 72px); /* fallback for no container-query support */
+  font-size: clamp(36px, 13.2cqw, 88px);
+}
+
+.hero-kicker {
+  font-size: clamp(23px, 6vw, 32px);
+  font-size: clamp(23px, 5.8cqw, 37px);
+}
+
+/*
+ * Evidence captures.
+ *
+ * Their landing page is bright blue and, dropped raw into this palette, reads
+ * as an advert rather than an exhibit. Desaturating and dimming it settles it
+ * into the page without touching legibility — and hovering a clickable capture
+ * restores it to full fidelity, so the real thing is always one gesture away.
+ */
+.capture-img {
+  filter: saturate(0.62) brightness(0.8) contrast(1.04);
+  transition: filter 0.5s var(--ease-out-expo);
+}
+
+.capture-veil {
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(5, 5, 5, 0.34) 0%,
+      rgba(5, 5, 5, 0) 26%,
+      rgba(5, 5, 5, 0) 68%,
+      rgba(5, 5, 5, 0.5) 100%
+    ),
+    radial-gradient(125% 95% at 50% 42%, rgba(5, 5, 5, 0) 42%, rgba(5, 5, 5, 0.52) 100%);
+  transition: opacity 0.5s var(--ease-out-expo);
+}
+
+.capture-tint {
+  background-color: rgba(255, 53, 53, 0.05);
+  mix-blend-mode: soft-light;
+}
+
+/* Restore full fidelity when the capture is an interactive exhibit. */
+.capture-live:hover .capture-img,
+.capture-live:focus-visible .capture-img {
+  filter: saturate(0.95) brightness(0.97) contrast(1);
+}
+
+.capture-live:hover .capture-veil,
+.capture-live:focus-visible .capture-veil {
+  opacity: 0.35;
+}
+
+@keyframes scroll-cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.scroll-cue {
+  display: inline-flex;
+  animation: scroll-cue-bob 2s ease-in-out infinite;
+}
+
+/*
+ * Domain-transition choreography (blocklender.io → blocklender.app).
+ * One ~1.2s sequence, played once when the panel scrolls into view. Steps only
+ * animate under `.dt-play`; without it every element sits in its final state,
+ * so the panel is readable even if the trigger never fires.
+ */
+@keyframes dt-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+@keyframes dt-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@keyframes dt-strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes dt-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+@keyframes dt-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes dt-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.dt-play .dt-old {
+  animation: dt-from-left 0.35s var(--ease-out-expo) both;
+}
+.dt-play .dt-strike {
+  animation: dt-strike 0.34s cubic-bezier(0.65, 0, 0.35, 1) 0.36s both;
+}
+.dt-play .dt-status {
+  animation: dt-dim 0.3s ease 0.66s both;
+}
+.dt-play .dt-arrow {
+  animation: dt-pop 0.36s var(--ease-out-expo) 0.62s both;
+}
+.dt-play .dt-new {
+  animation: dt-from-right 0.42s var(--ease-out-expo) 0.82s both;
+}
+.dt-play .dt-online {
+  animation: dt-fade 0.4s ease 1.16s both;
+}
+
+.dt-strike {
+  transform-origin: left;
+}
+.dt-status {
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-play .dt-old,
+  .dt-play .dt-strike,
+  .dt-play .dt-status,
+  .dt-play .dt-arrow,
+  .dt-play .dt-new,
+  .dt-play .dt-online {
+    animation: none;
+  }
+}
+
+/* Scroll reveal. Hidden state is applied only once JS confirms it can undo it. */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-y, 24px));
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-x 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+}

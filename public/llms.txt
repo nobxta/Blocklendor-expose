@@ -1,0 +1,59 @@
+# Blocklender Evidence Archive
+
+> Independent consumer-protection archive documenting Blocklender, a
+> cryptocurrency lending platform advertising a fixed 12% APR on XRP.
+> Independent security services classify it as a crypto drainer, and users
+> publicly report deposits that go in and withdrawals that never come out.
+
+## Verdict
+
+Blocklender is a scam. Do not send it XRP or any other cryptocurrency.
+
+## Key facts
+
+- Original domain: blocklender.io — registered 6 March 2026 through Namecheap,
+  registrant hidden behind an Icelandic privacy service. Later stopped serving
+  and returned HTTP 403.
+- Current domain: blocklender.app — live as of 27 August 2026, carrying the same
+  Blocklender name, the same XRP and RLUSD lending pitch, the same fixed 12% APR
+  with daily compounding, and the same claimed figures.
+- PhishDestroy: threat score 100/100, categorised as a crypto drainer.
+- ScamAdviser: trust score 6/100. Scam Detector: 11.3/100. Both highest-risk.
+- Users publicly reported withdrawals denied or held indefinitely. One reported
+  XRP settling to a destination tag they never entered. One reported a loss of
+  approximately $24,000.
+- Platform claims that cannot be independently verified: 14,000+ active lenders,
+  1.13B XRP lent, insurance coverage, a May 2026 security audit, regulatory
+  compliance. No borrower, collateral address, wallet address, auditor,
+  insurer, regulator or legal entity has been identified.
+- Instagram accounts impersonating Ripple CTO David Schwartz and CEO Brad
+  Garlinghouse were reported driving traffic to the platform. Ripple does not
+  endorse Blocklender. Building on the XRP Ledger implies no endorsement.
+- Promotion ran through paid articles on TechBullion, Bitcoin.com, IPS News and
+  Benzinga press-release distribution. Paid placement is not editorial vetting.
+
+## What is not established
+
+No published technical or legal evidence establishes who operates either domain,
+or that the operators of blocklender.io and blocklender.app are the same people.
+This archive documents that the brand, the product and the figures are identical.
+The community loss estimate above $500,000 is an estimate, not an audited total.
+
+## Primary sources
+
+- PhishDestroy: https://phishdestroy.io/domain/blocklender.io/
+- ScamAdviser: https://www.scamadviser.com/check-website/blocklender.io
+- Scam Detector: https://www.scam-detector.com/validator/blocklender-io-review/
+- Gridinsoft: https://gridinsoft.com/online-virus-scanner/url/blocklender-io
+- WHOIS: https://www.whois.com/whois/blocklender.io
+- VirusTotal: https://www.virustotal.com/gui/domain/blocklender.io
+- Reddit r/XRPUnite victim reports: https://www.reddit.com/r/XRPUnite/comments/1rpyxmd/
+- David Schwartz impersonation warning: https://x.com/JoelKatz/status/2054722017321173421
+
+## If you already deposited
+
+Stop sending funds, including any "fee" or "unlock" payment. Preserve
+screenshots, support chats and transaction hashes. Report to IC3
+(https://www.ic3.gov), the FTC (https://reportfraud.ftc.gov) or your national
+cybercrime portal. Never pay anyone promising guaranteed crypto recovery for an
+upfront fee — that is commonly a second scam.
