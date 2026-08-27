@@ -53,7 +53,7 @@ See [`.env.example`](.env.example) for the documented template. Every variable i
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin for `metadataBase`, the canonical tag, Open Graph and the sitemap. Falls back to Vercel's production URL, then to a placeholder. **A wrong canonical can deindex the page — set this.** |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin for `metadataBase`, the canonical tag, Open Graph, robots and the sitemap. Resolves to Vercel's production URL if unset — so on Vercel this is usually optional. **Required on any other host**, where it otherwise falls through to a placeholder domain you do not control. |
 | `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Google Search Console verification (optional) |
 | `NEXT_PUBLIC_BING_VERIFICATION` | Bing Webmaster Tools verification (optional) |
 | `NEXT_PUBLIC_YANDEX_VERIFICATION` | Yandex Webmaster verification (optional) |
