@@ -35,6 +35,7 @@ rather than quietly edited out.
 
 ```bash
 npm install
+cp .env.example .env.local   # optional for local dev
 npm run dev
 ```
 
@@ -47,7 +48,8 @@ npm run typecheck  # tsc --noEmit
 
 ## Configuration
 
-Set this in your host's environment before deploying:
+See [`.env.example`](.env.example) for the documented template. Every variable is
+`NEXT_PUBLIC_*` and therefore public — this project has no secrets.
 
 | Variable | Purpose |
 | --- | --- |
